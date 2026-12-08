@@ -1,0 +1,122 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex">
+  <meta name="color-scheme" content="light dark">
+  <title>Where the transmission-time predictor's gain sits</title>
+  <meta name="description" content="A reduced-scale rerun of the transmission-time predictor ablation from Learning in situ, and a test of whether the probabilistic predictor's gain is concentrated on slow video chunks.">
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+  <main id="main">
+    <p id="status" role="status" aria-live="polite" aria-busy="true">Loading saved results</p>
+    <div id="error" hidden>
+      <p>The saved results could not be loaded. The page needs its data file to show any numbers.</p>
+      <button id="retry" type="button">Retry</button>
+    </div>
+    <div id="app" hidden>
+      <section class="lead" aria-labelledby="title">
+        <div class="lead-text">
+          <p class="kicker">Puffer video streaming, transmission-time prediction</p>
+          <h1 id="title">When a video chunk is slow, does a probabilistic predictor help most there?</h1>
+          <p class="question">The paper behind Puffer's Fugu player showed that predicting each chunk's transmission time as a probability distribution gives lower error than the other predictors it tested (its Figure 7). We reran that comparison on one held-out day of public Puffer data and asked where the gain comes from.</p>
+          <h2 class="h-small">Held-out day, all chunks: the finding</h2>
+          <p class="finding">Chunks that took at least 2 s are <span class="fig">3.85%</span> of <span class="fig">708,775</span> test chunks, yet they carry <span class="fig">0.786</span> of the probabilistic predictor's squared-error reduction over the point-estimate predictor (95% CI <span class="fig">0.690</span> to <span class="fig">0.862</span>, <span class="fig">372</span> sessions).</p>
+          <h2 class="h-small">Held-out day, all chunks: the control</h2>
+          <p>The same trained network read out as a point estimate has mean squared error <span class="fig">0.1612</span> s squared against <span class="fig">0.1346</span> for the probabilistic readout, a ratio of <span class="fig">1.197</span> (95% CI <span class="fig">1.150</span> to <span class="fig">1.266</span>, <span class="fig">372</span> sessions).</p>
+          <p class="saved">Saved example in the bench below: point-estimate predictor against the probabilistic predictor on the same chunks.</p>
+          <p><a class="action" href="#bench-title">Compare predictors</a></p>
+        </div>
+        <figure class="ribbon" aria-labelledby="ribbon-cap">
+          <figcaption id="ribbon-cap">Held-out day, all chunks: slow chunks (at least 2 s) as a share of chunks and as a share of the error reduction</figcaption>
+          <div id="ribbon-chart"></div>
+          <div class="ribbon-controls">
+            <button id="play" type="button">Play the split</button>
+            <button id="pause" type="button">Pause</button>
+            <span id="playstate" class="muted" aria-live="polite">paused</span>
+          </div>
+        </figure>
+      </section>
+
+      <section aria-labelledby="paper-title">
+        <h2 id="paper-title">The paper: Learning in situ (NSDI 2020)</h2>
+        <div class="cols">
+          <div>
+            <h3>What it set out to do</h3>
+            <p>Yan, Ayers, Zhu, Fouladi, Hong, Zhang, Levis and Winstein ran a randomized trial of bitrate algorithms on Puffer, a public live TV streaming site. Their player, Fugu, picks a bitrate using a transmission-time predictor (TTP) trained on data from the deployment itself. Figure 7 asks which predictor of chunk transmission time has the lowest error.</p>
+          </div>
+          <div>
+            <h3>Its method in plain terms</h3>
+            <p>For each video chunk, the TTP takes the chunk's size and recent TCP statistics (round-trip time, congestion window, delivery rate) and outputs a probability for each of several time bins. Figure 7 compares it with a point-estimate version, linear regression, the harmonic mean of past throughput and the raw TCP delivery rate.</p>
+          </div>
+        </div>
+        <h3>What we reproduced, held-out day, all <span class="fig">708,775</span> chunks</h3>
+        <p>The paper's ordering held. Mean squared error in s squared:</p>
+        <dl class="pair-list mse-list">
+          <div><dt>Probabilistic TTP</dt><dd class="fig">0.1346</dd></div>
+          <div><dt>Point-estimate TTP</dt><dd class="fig">0.1612</dd></div>
+          <div><dt>Linear regression</dt><dd class="fig">0.1844</dd></div>
+          <div><dt>Harmonic mean of past throughput</dt><dd class="fig">0.3373</dd></div>
+          <div><dt>TCP delivery rate</dt><dd class="fig">414.1</dd></div>
+        </dl>
+        <p>The harmonic mean's error is <span class="fig">2.506</span> times the probabilistic TTP's (95% CI <span class="fig">2.002</span> to <span class="fig">3.238</span>, <span class="fig">372</span> sessions). How close: Figure 7 prints no values, so this is a match of the ordering at reduced scale, not of bar heights. Our TCP delivery-rate error is far above the paper's bar; one possible cause is that we did not filter chunks with no delivery-rate history. We did not check this.</p>
+        <p class="muted">Scope: lookahead step 0 only, <span class="fig">22</span> inputs instead of <span class="fig">62</span>, one training day instead of <span class="fig">14</span>, a <span class="fig">3,000</span>-session draw and one evaluation day. Offline prediction error only.</p>
+      </section>
+
+      <section aria-labelledby="ours-title">
+        <h2 id="ours-title">Our extension: is the gain concentrated on slow chunks?</h2>
+        <p>Before running the evaluation day we wrote down a guess: the point estimate cannot represent a long right tail of transmission times, so the probabilistic readout should win mainly on slow chunks. We tested it on a separate day from the training day.</p>
+        <h3>Held-out day, all chunks: where the reduction sits</h3>
+        <p>Chunks of at least 2 s carry <span class="fig">0.786</span> of the summed reduction (95% CI <span class="fig">0.690</span> to <span class="fig">0.862</span>, <span class="fig">372</span> sessions) while being <span class="fig">3.85%</span> of chunks. The interval's lower end is above one half, so the numerical target we set is met. <span class="fig">192</span> of <span class="fig">372</span> test sessions have a nonzero summed slow-chunk reduction, above the floor of <span class="fig">30</span>; the validator computed this count after the run, not the sealed runner.</p>
+        <h3>Held-out day, chunks under 2 s: the mechanism check</h3>
+        <p>On fast chunks alone the point-over-probabilistic error ratio is <span class="fig">1.208</span> (95% CI <span class="fig">1.141</span> to <span class="fig">1.278</span>, <span class="fig">369</span> sessions), outside the <span class="fig">0.95</span> to <span class="fig">1.05</span> margin we set for a tie. The probabilistic readout also wins on fast chunks. Slow chunks hold most of the summed reduction because their errors are large in seconds, not because the gain is specific to them. Our stated mechanism is not supported.</p>
+        <h3>Checks on these numbers</h3>
+        <p>A validator written separately from the runner passed <span class="fig">39</span> of <span class="fig">39</span> checks and rejected <span class="fig">4</span> of <span class="fig">4</span> deliberately corrupted inputs. A clean rerun matched <span class="fig">34</span> of <span class="fig">34</span> compared fields within 1e-9 relative.</p>
+      </section>
+
+      <section class="bench" aria-labelledby="bench-title">
+        <h2 id="bench-title" tabindex="-1">Predictor bench, held-out day, all <span class="fig">708,775</span> test chunks</h2>
+        <p>Pick a predictor. The bench sets its error beside the probabilistic TTP's on the same chunks, shows where each number is stored, and exports the comparison as a JSON record with its data hash and claim ids.</p>
+        <div class="bench-grid">
+          <fieldset>
+            <legend>Predictor to compare</legend>
+            <div id="picker" class="picker"></div>
+          </fieldset>
+          <div id="result" class="result" aria-live="polite"></div>
+        </div>
+        <p><button id="export" type="button">Export comparison record</button> <span class="muted">Check it with tools/check_export.py.</span></p>
+      </section>
+
+      <section aria-labelledby="more-title">
+        <h2 id="more-title">Methods, limits, evidence and sources</h2>
+        <details>
+          <summary>Methods and limits</summary>
+          <p>Training used one day of Puffer data and evaluation a later day. Sessions were split into training and test sets by a hash of the session id; the paper states no split. The network is a reimplementation from the paper's description because the released code carries no license. Lookahead step 0 only, <span class="fig">22</span> inputs instead of <span class="fig">62</span>, a <span class="fig">3,000</span>-session draw.</p>
+          <p>Not run: Figure 7's throughput-predictor variant, its four input ablations, and lookahead steps 1 to 4. Divide-by-zero and overflow warnings appear in the prediction matrix product in both the runner and the validator; all five errors are finite, and the cause was not investigated. Nothing here says anything about deployed rebuffering or video quality.</p>
+        </details>
+        <details>
+          <summary>Evidence</summary>
+          <p>Each claim, with the label for how it was produced:</p>
+          <ul id="claim-list" class="claim-list"></ul>
+        </details>
+        <details>
+          <summary>Sources and licenses</summary>
+          <ul>
+            <li>Paper: Yan et al., Learning in situ: a randomized experiment in video streaming, USENIX NSDI 2020. <a href="https://www.usenix.org/conference/nsdi20/presentation/yan">USENIX paper page</a>.</li>
+            <li>Data: the Puffer public data release (video_sent and video_acked tables), described at <a href="https://puffer.stanford.edu/data-description/">Puffer data description</a>. No license is stated.</li>
+            <li>Code: the Puffer repository on GitHub (<a href="https://github.com/StanfordSNR/puffer">StanfordSNR/puffer</a>) has no license file, so none of it is copied here; the predictor was reimplemented.</li>
+            <li>No scraped or model-generated text is shown on this page; the data tables hold no free text, so nothing needed redaction.</li>
+          </ul>
+        </details>
+      </section>
+    </div>
+  </main>
+  <footer>
+    <p>Built by Harsh Kashyap.</p>
+    <p>An independent study of Learning in situ: a randomized experiment in video streaming; not affiliated with or endorsed by its authors.</p>
+  </footer>
+  <script type="module" src="/src/main.ts"></script>
+</body>
+</html>

@@ -1,0 +1,65 @@
+{
+ "label": "clean rerun",
+ "environment": "same locked environment (environment/.venv from environment/uv.lock, no rebuild); python -B, PYTHONDONTWRITEBYTECODE=1, PYTHONPYCACHEPREFIX set to an empty directory so existing __pycache__ files were not read, PYTHONHASHSEED=0; no result cache exists in the runner",
+ "commands": [
+  "cd ../../toolkit && python3 -m prt heavy -- /usr/bin/env PYTHONDONTWRITEBYTECODE=1 PYTHONPYCACHEPREFIX=/tmp/study270-nopyc PYTHONHASHSEED=0 ./environment/.venv/bin/python -B ./scripts/run_extension.py --out results/extension-rerun",
+  "python3 validate/compare_rerun.py"
+ ],
+ "sealed_run": "results/extension",
+ "rerun_dir": "results/extension-rerun",
+ "methods_rerun": [
+  "ttp_probabilistic",
+  "ttp_point_estimate (control)",
+  "linear_regression",
+  "harmonic_mean",
+  "tcp_delivery_rate"
+ ],
+ "compared": [
+  "input_sha256.../../cache/datasets/puffer-data-release/2019-11-04T11_2019-11-05T11/video_acked_2019-11-04T11_2019-11-05T11.csv",
+  "input_sha256.../../cache/datasets/puffer-data-release/2019-11-04T11_2019-11-05T11/video_sent_2019-11-04T11_2019-11-05T11.csv",
+  "input_sha256.../../cache/datasets/puffer-data-release/2019-11-11T11_2019-11-12T11/video_acked_2019-11-11T11_2019-11-12T11.csv",
+  "input_sha256.../../cache/datasets/puffer-data-release/2019-11-11T11_2019-11-12T11/video_sent_2019-11-11T11_2019-11-12T11.csv",
+  "mse.harmonic_mean.mse",
+  "mse.harmonic_mean.n",
+  "mse.linear_regression.mse",
+  "mse.linear_regression.n",
+  "mse.tcp_delivery_rate.mse",
+  "mse.tcp_delivery_rate.n",
+  "mse.ttp_point_estimate.mse",
+  "mse.ttp_point_estimate.n",
+  "mse.ttp_probabilistic.mse",
+  "mse.ttp_probabilistic.n",
+  "primary.hm_over_prob[0]",
+  "primary.hm_over_prob[1][0]",
+  "primary.hm_over_prob[1][1]",
+  "primary.hm_over_prob[2]",
+  "primary.mechanism_check_nontail_point_over_prob[0]",
+  "primary.mechanism_check_nontail_point_over_prob[1][0]",
+  "primary.mechanism_check_nontail_point_over_prob[1][1]",
+  "primary.mechanism_check_nontail_point_over_prob[2]",
+  "primary.point_over_prob[0]",
+  "primary.point_over_prob[1][0]",
+  "primary.point_over_prob[1][1]",
+  "primary.point_over_prob[2]",
+  "primary.tail_fraction_of_chunks",
+  "primary.tail_share_ci95[0]",
+  "primary.tail_share_ci95[1]",
+  "primary.tail_share_of_reduction",
+  "progress.data.train",
+  "progress.data.test",
+  "progress.data.test_sessions",
+  "args (except out)"
+ ],
+ "n_fields_compared": 34,
+ "excluded_fields": [
+  "args.out",
+  "progress timestamps",
+  "ttp_trained.seconds"
+ ],
+ "tolerances": {
+  "floats": "1e-09 relative (PROTOCOL.md, Rerun tolerance)",
+  "integers and strings": "exact"
+ },
+ "matched": true,
+ "differences": []
+}

@@ -1,0 +1,293 @@
+{
+ "validator": "validate/validate_extension.py",
+ "label": "separately implemented local validation",
+ "inputs": {
+  "results/extension/metrics.json": "ad35b70bca0dd6e022a5a2a528c78e2a50ac575d5aaa4942ac99500a5e7a2d82",
+  "results/extension/progress.jsonl": "185039e4d9c3eda95228c2635a6a22ee5b4a424393b7d12487b3b6c0b0e0bb81",
+  "../../cache/datasets/puffer-data-release/2019-11-04T11_2019-11-05T11/video_sent_2019-11-04T11_2019-11-05T11.csv": "cf7d14b49da39c3d693225fc0c6b5cbd5e142ea8aa5c58ef944ba1dffa4bb7a6",
+  "../../cache/datasets/puffer-data-release/2019-11-04T11_2019-11-05T11/video_acked_2019-11-04T11_2019-11-05T11.csv": "38c54e1256ed5316aea772de5d36e79613012ab8a82a33f5bb1a761d2eff9af7",
+  "../../cache/datasets/puffer-data-release/2019-11-11T11_2019-11-12T11/video_sent_2019-11-11T11_2019-11-12T11.csv": "326c0c06d70b6ba294967b35057e49443f1479079e63737a90cc9bfec6d0dadc",
+  "../../cache/datasets/puffer-data-release/2019-11-11T11_2019-11-12T11/video_acked_2019-11-11T11_2019-11-12T11.csv": "374adc8b1ebfa55e7686a0193c9a375ca2f048191f90d4716ce83982f35ebf8f"
+ },
+ "tolerance": "integers exact, floats 1e-09 relative (PROTOCOL.md rerun tolerance)",
+ "passed": true,
+ "checks": [
+  {
+   "name": "recompute mse.ttp_probabilistic.mse",
+   "ok": true,
+   "detail": "reported 0.13460973654775363, recomputed 0.13460973654775363"
+  },
+  {
+   "name": "recompute mse.ttp_probabilistic.n",
+   "ok": true,
+   "detail": "reported 708775, recomputed 708775"
+  },
+  {
+   "name": "recompute mse.ttp_point_estimate.mse",
+   "ok": true,
+   "detail": "reported 0.1611888178442597, recomputed 0.1611888178442597"
+  },
+  {
+   "name": "recompute mse.ttp_point_estimate.n",
+   "ok": true,
+   "detail": "reported 708775, recomputed 708775"
+  },
+  {
+   "name": "recompute mse.linear_regression.mse",
+   "ok": true,
+   "detail": "reported 0.18437005220122338, recomputed 0.18437005220122338"
+  },
+  {
+   "name": "recompute mse.linear_regression.n",
+   "ok": true,
+   "detail": "reported 708775, recomputed 708775"
+  },
+  {
+   "name": "recompute mse.harmonic_mean.mse",
+   "ok": true,
+   "detail": "reported 0.33727350221408714, recomputed 0.33727350221408714"
+  },
+  {
+   "name": "recompute mse.harmonic_mean.n",
+   "ok": true,
+   "detail": "reported 708775, recomputed 708775"
+  },
+  {
+   "name": "recompute mse.tcp_delivery_rate.mse",
+   "ok": true,
+   "detail": "reported 414.09610883169654, recomputed 414.09610883169654"
+  },
+  {
+   "name": "recompute mse.tcp_delivery_rate.n",
+   "ok": true,
+   "detail": "reported 708775, recomputed 708775"
+  },
+  {
+   "name": "recompute primary.tail_share_of_reduction",
+   "ok": true,
+   "detail": "reported 0.7863834136381275, recomputed 0.7863834136381275"
+  },
+  {
+   "name": "recompute primary.tail_share_ci95[0]",
+   "ok": true,
+   "detail": "reported 0.6898580430848332, recomputed 0.6898580430848332"
+  },
+  {
+   "name": "recompute primary.tail_share_ci95[1]",
+   "ok": true,
+   "detail": "reported 0.8615283006814102, recomputed 0.8615283006814102"
+  },
+  {
+   "name": "recompute primary.tail_fraction_of_chunks",
+   "ok": true,
+   "detail": "reported 0.03850587280871927, recomputed 0.03850587280871927"
+  },
+  {
+   "name": "recompute primary.point_over_prob[0]",
+   "ok": true,
+   "detail": "reported 1.1974528884623215, recomputed 1.1974528884623215"
+  },
+  {
+   "name": "recompute primary.point_over_prob[1][0]",
+   "ok": true,
+   "detail": "reported 1.1499525673251456, recomputed 1.1499525673251456"
+  },
+  {
+   "name": "recompute primary.point_over_prob[1][1]",
+   "ok": true,
+   "detail": "reported 1.2663573612650796, recomputed 1.2663573612650796"
+  },
+  {
+   "name": "recompute primary.point_over_prob[2]",
+   "ok": true,
+   "detail": "reported 372, recomputed 372"
+  },
+  {
+   "name": "recompute primary.hm_over_prob[0]",
+   "ok": true,
+   "detail": "reported 2.5055654283554563, recomputed 2.5055654283554563"
+  },
+  {
+   "name": "recompute primary.hm_over_prob[1][0]",
+   "ok": true,
+   "detail": "reported 2.00236695901561, recomputed 2.00236695901561"
+  },
+  {
+   "name": "recompute primary.hm_over_prob[1][1]",
+   "ok": true,
+   "detail": "reported 3.237843559029223, recomputed 3.237843559029223"
+  },
+  {
+   "name": "recompute primary.hm_over_prob[2]",
+   "ok": true,
+   "detail": "reported 372, recomputed 372"
+  },
+  {
+   "name": "recompute primary.mechanism_check_nontail_point_over_prob[0]",
+   "ok": true,
+   "detail": "reported 1.2076079652418725, recomputed 1.2076079652418725"
+  },
+  {
+   "name": "recompute primary.mechanism_check_nontail_point_over_prob[1][0]",
+   "ok": true,
+   "detail": "reported 1.1414754285408577, recomputed 1.1414754285408577"
+  },
+  {
+   "name": "recompute primary.mechanism_check_nontail_point_over_prob[1][1]",
+   "ok": true,
+   "detail": "reported 1.2782527787352407, recomputed 1.2782527787352407"
+  },
+  {
+   "name": "recompute primary.mechanism_check_nontail_point_over_prob[2]",
+   "ok": true,
+   "detail": "reported 369, recomputed 369"
+  },
+  {
+   "name": "n_test equals progress.jsonl test count",
+   "ok": true,
+   "detail": "708775 vs 708775"
+  },
+  {
+   "name": "sessions equal progress.jsonl test_sessions",
+   "ok": true,
+   "detail": "372 vs 372"
+  },
+  {
+   "name": "every MSE n equals n_test",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "identity point_over_prob = MSE ratio",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "identity hm_over_prob = MSE ratio",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "point_over_prob CI brackets estimate",
+   "ok": true,
+   "detail": "1.1499525673251456 1.1974528884623215 1.2663573612650796"
+  },
+  {
+   "name": "hm_over_prob CI brackets estimate",
+   "ok": true,
+   "detail": "2.00236695901561 2.5055654283554563 3.237843559029223"
+  },
+  {
+   "name": "mechanism_check_nontail_point_over_prob CI brackets estimate",
+   "ok": true,
+   "detail": "1.1414754285408577 1.2076079652418725 1.2782527787352407"
+  },
+  {
+   "name": "tail share CI brackets estimate",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "ordering TTP < HM < delivery rate",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "input sha256 match metrics.json",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "train count equals progress.jsonl",
+   "ok": true,
+   "detail": "1429623 vs 1429623"
+  },
+  {
+   "name": "train and test sessions disjoint (MD5 bucket split)",
+   "ok": true,
+   "detail": ""
+  }
+ ],
+ "corruption_tests": [
+  {
+   "name": "reorder point predictions against labels",
+   "rejected": true,
+   "failed_checks": 10
+  },
+  {
+   "name": "change one probabilistic score by 5 s",
+   "rejected": true,
+   "failed_checks": 10
+  },
+  {
+   "name": "drop one test session (membership change)",
+   "rejected": true,
+   "failed_checks": 29
+  },
+  {
+   "name": "flip 50 tail labels to non-tail",
+   "rejected": true,
+   "failed_checks": 18
+  }
+ ],
+ "recomputed": {
+  "primary_endpoint": 0.7863834136381275,
+  "n_test": 708775,
+  "n_sessions": 372,
+  "mse": {
+   "ttp_probabilistic": {
+    "mse": 0.13460973654775363,
+    "n": 708775
+   },
+   "ttp_point_estimate": {
+    "mse": 0.1611888178442597,
+    "n": 708775
+   },
+   "linear_regression": {
+    "mse": 0.18437005220122338,
+    "n": 708775
+   },
+   "harmonic_mean": {
+    "mse": 0.33727350221408714,
+    "n": 708775
+   },
+   "tcp_delivery_rate": {
+    "mse": 414.09610883169654,
+    "n": 708775
+   }
+  },
+  "primary": {
+   "tail_share_of_reduction": 0.7863834136381275,
+   "tail_share_ci95": [
+    0.6898580430848332,
+    0.8615283006814102
+   ],
+   "tail_fraction_of_chunks": 0.03850587280871927,
+   "point_over_prob": [
+    1.1974528884623215,
+    [
+     1.1499525673251456,
+     1.2663573612650796
+    ],
+    372
+   ],
+   "hm_over_prob": [
+    2.5055654283554563,
+    [
+     2.00236695901561,
+     3.237843559029223
+    ],
+    372
+   ],
+   "mechanism_check_nontail_point_over_prob": [
+    1.2076079652418725,
+    [
+     1.1414754285408577,
+     1.2782527787352407
+    ],
+    369
+   ]
+  },
+  "tail_sessions_with_nonzero_gain": 192
+ }
+}

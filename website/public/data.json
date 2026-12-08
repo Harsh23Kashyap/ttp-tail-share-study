@@ -1,0 +1,226 @@
+{
+ "schema": 1,
+ "package_version": "1.0.0",
+ "claims": [
+  {
+   "id": "C1",
+   "text": "On a held-out Puffer day, chunks taking at least 2 s carry 0.786 of the probabilistic TTP's squared-error reduction over the point-estimate TTP (95% CI 0.690 to 0.862, 372 sessions, 708,775 chunks), while being 3.85% of chunks.",
+   "display_values": [
+    "2",
+    "0.786",
+    "95",
+    "0.690",
+    "0.862",
+    "372",
+    "708,775",
+    "3.85"
+   ]
+  },
+  {
+   "id": "C2",
+   "text": "The control, the same network read out as a point estimate, has MSE 0.1612 s squared against 0.1346 for the probabilistic readout, a ratio of 1.197 (95% CI 1.150 to 1.266, 372 sessions).",
+   "display_values": [
+    "0.1612",
+    "0.1346",
+    "1.197",
+    "95",
+    "1.150",
+    "1.266",
+    "372"
+   ]
+  },
+  {
+   "id": "C3",
+   "text": "On chunks under 2 s the point-over-probabilistic MSE ratio is 1.208 (95% CI 1.141 to 1.278, 369 sessions), outside the 0.95 to 1.05 tie margin, so the gain is broad and the tail mechanism is not supported.",
+   "display_values": [
+    "2",
+    "1.208",
+    "95",
+    "1.141",
+    "1.278",
+    "369",
+    "0.95",
+    "1.05"
+   ]
+  },
+  {
+   "id": "C4",
+   "text": "The paper's ordering held on the evaluation day: MSE 0.1346 for the probabilistic TTP, 0.1612 point estimate, 0.1844 linear regression, 0.3373 harmonic mean and 414.1 TCP delivery rate, over 708,775 chunks.",
+   "display_values": [
+    "0.1346",
+    "0.1612",
+    "0.1844",
+    "0.3373",
+    "414.1",
+    "708,775"
+   ]
+  },
+  {
+   "id": "C5",
+   "text": "The harmonic mean's MSE is 2.506 times the probabilistic TTP's (95% CI 2.002 to 3.238, 372 sessions).",
+   "display_values": [
+    "2.506",
+    "95",
+    "2.002",
+    "3.238",
+    "372"
+   ]
+  },
+  {
+   "id": "C6",
+   "text": "192 of 372 test sessions have a nonzero summed tail reduction, above the pre-registered floor of 30; this count was computed post hoc by the validator, not by the sealed runner.",
+   "display_values": [
+    "192",
+    "372",
+    "30"
+   ]
+  },
+  {
+   "id": "C7",
+   "text": "An independent validator passed 39 of 39 checks and rejected 4 of 4 corruption tests.",
+   "display_values": [
+    "39",
+    "4"
+   ]
+  },
+  {
+   "id": "C8",
+   "text": "A clean rerun matched 34 of 34 compared fields within 1e-9 relative.",
+   "display_values": [
+    "34",
+    "1e-9"
+   ]
+  },
+  {
+   "id": "C9",
+   "text": "Scope: lookahead step 0 only, 22 inputs instead of 62, one training day instead of 14, a 3,000-session draw and one evaluation day; offline prediction error only.",
+   "display_values": [
+    "0",
+    "22",
+    "62",
+    "14",
+    "3,000"
+   ]
+  },
+  {
+   "id": "C10",
+   "text": "Not run: Figure 7's throughput-predictor variant, its four input ablations, and lookahead steps 1 to 4.",
+   "display_values": [
+    "7",
+    "1",
+    "4"
+   ]
+  }
+ ],
+ "predictors": [
+  {
+   "key": "ttp_probabilistic",
+   "name": "Probabilistic TTP",
+   "mse": 0.13460973654775363,
+   "n": 708775,
+   "display": "0.1346",
+   "claim": "C4",
+   "evidence": "results/extension/metrics.json#/mse/ttp_probabilistic/mse"
+  },
+  {
+   "key": "ttp_point_estimate",
+   "name": "Point-estimate TTP",
+   "mse": 0.1611888178442597,
+   "n": 708775,
+   "display": "0.1612",
+   "claim": "C4",
+   "evidence": "results/extension/metrics.json#/mse/ttp_point_estimate/mse"
+  },
+  {
+   "key": "linear_regression",
+   "name": "Linear regression",
+   "mse": 0.18437005220122338,
+   "n": 708775,
+   "display": "0.1844",
+   "claim": "C4",
+   "evidence": "results/extension/metrics.json#/mse/linear_regression/mse"
+  },
+  {
+   "key": "harmonic_mean",
+   "name": "Harmonic mean of past throughput",
+   "mse": 0.33727350221408714,
+   "n": 708775,
+   "display": "0.3373",
+   "claim": "C4",
+   "evidence": "results/extension/metrics.json#/mse/harmonic_mean/mse"
+  },
+  {
+   "key": "tcp_delivery_rate",
+   "name": "TCP delivery rate",
+   "mse": 414.09610883169654,
+   "n": 708775,
+   "display": "414.1",
+   "claim": "C4",
+   "evidence": "results/extension/metrics.json#/mse/tcp_delivery_rate/mse"
+  }
+ ],
+ "labels": {
+  "C1": "separately implemented local validation",
+  "C2": "separately implemented local validation",
+  "C3": "separately implemented local validation",
+  "C4": "separately implemented local validation",
+  "C5": "separately implemented local validation",
+  "C6": "separately implemented local validation",
+  "C7": "separately implemented local validation",
+  "C8": "clean rerun",
+  "C9": "actual local execution",
+  "C10": "unrun"
+ },
+ "ratios": [
+  {
+   "a": "ttp_point_estimate",
+   "b": "ttp_probabilistic",
+   "value": 1.1974528884623215,
+   "ci": [
+    1.1499525673251456,
+    1.2663573612650796
+   ],
+   "sessions": 372,
+   "display": [
+    "1.197",
+    "1.150",
+    "1.266"
+   ],
+   "claim": "C2",
+   "evidence": "results/extension/metrics.json#/primary/point_over_prob"
+  },
+  {
+   "a": "harmonic_mean",
+   "b": "ttp_probabilistic",
+   "value": 2.5055654283554563,
+   "ci": [
+    2.00236695901561,
+    3.237843559029223
+   ],
+   "sessions": 372,
+   "display": [
+    "2.506",
+    "2.002",
+    "3.238"
+   ],
+   "claim": "C5",
+   "evidence": "results/extension/metrics.json#/primary/hm_over_prob"
+  }
+ ],
+ "tail": {
+  "share": 0.7863834136381275,
+  "ci": [
+   0.6898580430848332,
+   0.8615283006814102
+  ],
+  "fraction": 0.03850587280871927,
+  "display": [
+   "0.786",
+   "0.690",
+   "0.862",
+   "3.85"
+  ],
+  "claim": "C1"
+ },
+ "data_sha256": "60496e47fac66a2acdf51748f1cf5948a65f4fa56aac39760f436d328bea93ea"
+}

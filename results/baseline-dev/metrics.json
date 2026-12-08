@@ -1,0 +1,55 @@
+{
+ "args": {
+  "day": "2019-11-04T11_2019-11-05T11",
+  "max_sessions": 3000,
+  "max_iter": 30,
+  "seed": 0,
+  "out": "results/baseline-dev"
+ },
+ "mse": {
+  "ttp_probabilistic": {
+   "mse": 0.14267942331760622,
+   "n": 338276
+  },
+  "ttp_point_estimate": {
+   "mse": 0.17455225754416026,
+   "n": 338276
+  },
+  "linear_regression": {
+   "mse": 0.23924204961076942,
+   "n": 338276
+  },
+  "harmonic_mean": {
+   "mse": 1.1268300088093834,
+   "n": 338276
+  },
+  "tcp_delivery_rate": {
+   "mse": 402.5634249386508,
+   "n": 338276
+  }
+ },
+ "power": {
+  "point_over_prob": [
+   1.2233877421525885,
+   [
+    1.1388095515168883,
+    1.3654630952786746
+   ],
+   237
+  ],
+  "hm_over_prob": [
+   7.897635010067597,
+   [
+    1.645600688904251,
+    15.188013793905037
+   ],
+   237
+  ],
+  "tail_share_of_reduction": 0.8008278827890187,
+  "tail_fraction_of_chunks": 0.048670316546252174
+ },
+ "input_sha256": {
+  "../../cache/datasets/puffer-data-release/2019-11-04T11_2019-11-05T11/video_sent_2019-11-04T11_2019-11-05T11.csv": "cf7d14b49da39c3d693225fc0c6b5cbd5e142ea8aa5c58ef944ba1dffa4bb7a6",
+  "../../cache/datasets/puffer-data-release/2019-11-04T11_2019-11-05T11/video_acked_2019-11-04T11_2019-11-05T11.csv": "38c54e1256ed5316aea772de5d36e79613012ab8a82a33f5bb1a761d2eff9af7"
+ }
+}

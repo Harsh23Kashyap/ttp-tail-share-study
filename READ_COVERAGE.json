@@ -1,0 +1,42 @@
+{
+  "paper": {
+    "title": "Learning in situ: a randomized experiment in video streaming",
+    "version": "USENIX NSDI 2020 proceedings PDF",
+    "url": "https://www.usenix.org/system/files/nsdi20-paper-yan.pdf",
+    "pdf_sha256": "fef39daaeb88baa7449dcf856a42985107358826308408e052cfbf06522a5338"
+  },
+  "depth": "express",
+  "sections_read": [
+    "Abstract",
+    "1 Introduction",
+    "Figure 1 (primary experiment table)",
+    "4 Fugu: design and implementation (4.2 TTP, 4.3 Training the TTP, 4.4 Model-based controller, 4.5 Implementation)",
+    "4.6 Ablation study of TTP features",
+    "Figure 7 (inspected as a rendered image)",
+    "6 Limitations (6.1, 6.2)",
+    "7 Conclusion"
+  ],
+  "pages_total": 18,
+  "pages_read": 6,
+  "pages_skimmed": 12,
+  "pages_read_list": [1, 2, 8, 9, 12, 13],
+  "figures_total": 14,
+  "figures_inspected": ["Figure 1", "Figure 7", "Figure 8"],
+  "code": {
+    "repo": "https://github.com/StanfordSNR/puffer",
+    "commit": "82e62062abe69cb38b56978a6e9a1e32c2fe6e5e",
+    "license": "none found",
+    "files_read": [{"path": "src/scripts/ttp.py", "lines": 762}]
+  },
+  "excluded": [
+    {"path": "src/media-server, src/abr, src/net (C++)", "reason": "serving path, not the offline TTP ablation; requires compiling"},
+    {"path": "third_party/", "reason": "Pensieve and other baselines, not part of Figure 7"},
+    {"path": "Sections 2, 3, 5 and appendices", "reason": "skimmed only; the randomized trial is not reproduced"}
+  ],
+  "open_questions": [
+    "Figure 7 bars carry no printed values; which training and test days and how many samples produced them is not stated.",
+    "The test set for Figure 7 is not described (held-out day, held-out streams, or a random split).",
+    "Whether the 'Throughput Predictor' and 'Linear Regression' variants use the same 21-bin output and cross-entropy loss is not stated.",
+    "ttp.py was read only for the input layout (62 inputs) and output binning; its CL sampling weights were not traced."
+  ]
+}

@@ -1,0 +1,15 @@
+{
+ "label": "protocol",
+ "sealed_at": "2026-12-06T02:37:32+0530",
+ "files": {
+  "PROTOCOL.md": "457c21bb58849383b00ed22db81c02b60f7b382293d821ea11461e99f1430d4c",
+  "environment/pyproject.toml": "0bc379415749db64d058b5f771d34f222f0eae1f10a60d8419fd9ed9481fc751",
+  "environment/uv.lock": "02e738869ff405318a830f7301cf84e803cb8cdcaa596cdf90d19cfcbedb7f5a",
+  "scripts/common.py": "3b484fa6a950fa70f0e8daa1e8bdc735c50d39a2ecf719f05adb8072e2051605",
+  "scripts/power_dev.py": "ff493204f0cbb2ffac16cc599705c882db5a3eb55face7cd0b1711cc7d91ae41",
+  "scripts/run_baseline.py": "bd392b65d1694f81850fb2e7b294adac779f97fd1c29bc35cfbb70002c0faa21",
+  "scripts/run_extension.py": "06770c77619fbc8974a6bcd8178ba6582422900ee7df512c4226e01735efadaf",
+  "src/ttp_lib.py": "1488fb1027c0f3d13ac49100918a19599234bc95d91c1b51deb5f187ff5db314",
+  "tests/test_ttp_lib.py": "365700cead81eb767c7e4c593421dbf2880f837927b0e30498719f8a42c0edec"
+ }
+}

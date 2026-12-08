@@ -1,0 +1,4 @@
+$ python3 website/tools/check_export.py "qa/exports/ttp-comparison-ttp_point_estimate.json"
+exit 0
+export check PASS
+

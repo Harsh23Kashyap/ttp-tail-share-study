@@ -1,0 +1,17 @@
+{
+ "ran": true,
+ "command": "cd ../../toolkit && python3 -m prt heavy -- python3 ./scripts/receipt_wrap.py ./results/receipts/02-extension.json.gz -- ./environment/.venv/bin/python ./scripts/run_extension.py",
+ "started": "2026-12-06T02:40:37+0530",
+ "finished": "2026-12-06T02:42:26+0530",
+ "exit_code": 0,
+ "outputs": [
+  "results/extension/metrics.json",
+  "results/extension/progress.jsonl"
+ ],
+ "receipts": 2,
+ "receipt_files": [
+  "results/receipts/01-download-eval-day.json.gz",
+  "results/receipts/02-extension.json.gz"
+ ],
+ "notes": "Runner used unchanged (seal PASS before the run). receipt_wrap.py was added after the seal to keep receipts; it does not alter the sealed method. Evaluation-day download was 777 MB on disk, not the 420 MB stated in Costs."
+}

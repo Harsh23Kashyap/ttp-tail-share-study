@@ -1,0 +1,3 @@
+{"t": "02:46:37", "event": "data", "train": 1429623, "test": 708775, "test_sessions": 372}
+{"t": "02:48:09", "event": "ttp_trained", "seconds": 92.5, "n_iter": 30}
+{"t": "02:48:15", "event": "done"}

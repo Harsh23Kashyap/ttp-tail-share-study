@@ -1,0 +1,16 @@
+{
+  "base": "/",
+  "readySelector": "#app[data-ready]",
+  "retrySelector": "#retry",
+  "errorSelector": "#error",
+  "storageKeys": ["ttp-bench-prefs"],
+  "steps": [
+    {"name": "choose harmonic mean", "actions": [{"click": "[data-predictor=harmonic_mean]"}], "expect": [{"text": ["#result", "0\\.3373"]}, {"text": ["#result", "2\\.506"]}]},
+    {"name": "choose linear regression, no ratio claimed", "actions": [{"click": "[data-predictor=linear_regression]"}], "expect": [{"text": ["#result", "0\\.1844"]}, {"text": ["#result", "side by side"]}]},
+    {"name": "open evidence", "actions": [{"click": "details:nth-of-type(2) summary"}], "expect": [{"visible": "#claim-list li"}]}
+  ],
+  "motion": {"reducedExpect": [{"hidden": "#play"}], "play": "#play", "pausedExpect": [{"text": ["#playstate", "paused"]}]},
+  "export": {"trigger": "#export", "checker": "python3 website/tools/check_export.py {file}"},
+  "colorSchemes": ["dark"],
+  "minTabStops": 8
+}
